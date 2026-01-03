@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "FFPTFat",
+  "version": "0.1",
+  "description": "Autofills invoice data on e-fatura from the QR code.",
+  "icons": {
+    "48": "icons/e-fatura.ico"
+  },
+  "browser_action": {
+    "default_icon": "icons/e-fatura.ico",
+    "default_title": "FFPTFat",
+    "default_popup": "index.html"
+  },
+  "permissions": ["activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["*://faturas.portaldasfinancas.gov.pt/registarDocumentoAdquirenteForm*"],
+      "js": [
+        "libs/big/big.min.js",
+        "libs/PTFatQRParser/index.js",
+        "contentScripts/DOModifier.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
